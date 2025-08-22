@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dharnasi Rajesh | Java Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #06b6d4;
+            --secondary: #0ea5e9;
+            --dark: #0f172a;
+            --darker: #020617;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--darker);
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+        }
+        
+        .glow-border {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 8px rgba(6, 182, 212, 0.7);
+        }
+        
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.7);
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px var(--primary);
+        }
+        
+        .skill-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .skill-icon:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 8px var(--primary));
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3);
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(14, 165, 233, 0.05));
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .active::after {
+            width: 100%;
+        }
+        
+        /* Mobile menu animation */
+        .mobile-menu {
+            animation: slideDown 0.5s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item::before {
+                left: 30px;
+            }
+            
+            .timeline-content {
+                margin-left: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-gray-900/80 backdrop-blur-sm z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <span class="text-xl font-bold text-cyan-400 glow-text">DR</span>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium active">Home</a>
+                        <a href="#about" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#education" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Education</a>
+                        <a href="#skills" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Skills</a>
+                        <a href="#projects" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Projects</a>
+                        <a href="#contact" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden mobile-menu md:hidden bg-gray-800/95">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-gray-900">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700">About</a>
+                <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700">Education</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700">Skills</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700">Projects</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-white hover:bg-gray-700">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 to-blue-900 pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+            <div class="flex justify-center mb-8">
+                <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-cyan-400 glow-border">
+                    <img src="/q.jpeg" 
+                         alt="Dharnasi Rajesh" 
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-white">
+                <span class="glow-text">Dharnasi Rajesh</span>
+            </h1>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 text-cyan-300">
+                Java Developer
+            </h2>
+            <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-8">
+                "Building scalable backend solutions with Java, Spring Boot & REST APIs"
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://drive.google.com/file/d/13g6AQDhl98y3eG9Ly-hcYLzg68Elakn4/view?usp=sharing" class="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-105 glow-hover">
+                    <i class="fas fa-download mr-2"></i> Download Resume
+                </a>
+                <a href="#contact" class="px-6 py-3 border-2 border-cyan-400 text-cyan-400 hover:bg-cyan-400/10 font-medium rounded-lg transition-all duration-300 transform hover:scale-105">
+                    <i class="fas fa-envelope mr-2"></i> Contact Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12 text-white">
+                <span class="border-b-4 border-cyan-400 pb-2">About Me</span>
+            </h2>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/3 flex justify-center">
+                    <div class="relative w-64 h-64 rounded-full overflow-hidden border-4 border-cyan-400 glow-border">
+                        <img src="/q.jpeg" 
+                             alt="Dharnasi Rajesh" 
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+                
+                <div class="md:w-2/3">
+                    <h3 class="text-2xl font-semibold mb-4 text-cyan-400">Career Objective</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        Seeking a Java Developer position with a strong foundation in Java, Spring Boot, and RESTful APIs, 
+                        aiming to contribute to an innovative development team while gaining hands-on experience in building 
+                        scalable backend solutions and enhancing system performance.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 text-cyan-300">Strengths</h4>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-cyan-400 mr-2"></i> Problem-solving skills
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-cyan-400 mr-2"></i> Analytical thinking
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-cyan-400 mr-2"></i> Team collaboration
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-cyan-400 mr-2"></i> Continuous learner
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3 text-cyan-300">Education</h4>
+                            <ul class="space-y-2 text-gray-300">
+                                <li class="flex items-center">
+                                    <i class="fas fa-graduation-cap text-cyan-400 mr-2"></i> B.Tech (2020–2024)
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-school text-cyan-400 mr-2"></i> Intermediate (2018–2020)
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16 text-white">
+                <span class="border-b-4 border-cyan-400 pb-2">Education</span>
+            </h2>
+            
+            <div class="relative timeline">
+                <!-- Timeline Item 1 -->
+                <div class="mb-12 timeline-item">
+                    <div class="timeline-content md:flex justify-between items-center">
+                        <div class="md:w-5/12 mb-6 md:mb-0 text-right">
+                            <h3 class="text-xl font-bold text-cyan-400">B.Tech</h3>
+                            <p class="text-gray-300">2020 - 2024</p>
+                        </div>
+                        <div class="hidden md:block md:w-2/12"></div>
+                        <div class="md:w-5/12 text-left">
+                            <h3 class="text-xl font-bold text-white">KL University</h3>
+                            <p class="text-gray-300">CGPA: 8.04</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-content md:flex justify-between items-center">
+                        <div class="md:w-5/12 mb-6 md:mb-0 text-right">
+                            <h3 class="text-xl font-bold text-white">Intermediate</h3>
+                            <p class="text-gray-300">2018 - 2020</p>
+                        </div>
+                        <div class="hidden md:block md:w-2/12"></div>
+                        <div class="md:w-5/12 text-left">
+                            <h3 class="text-xl font-bold text-cyan-400">DR Junior College</h3>
+                            <p class="text-gray-300">CGPA: 6.40</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16 text-white">
+                <span class="border-b-4 border-cyan-400 pb-2">Technical Skills</span>
+            </h2>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                <!-- Java -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-cyan-400">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Java</h3>
+                </div>
+                
+                <!-- Spring Boot -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-green-400">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Spring Boot</h3>
+                </div>
+                
+                <!-- Hibernate -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-blue-400">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Hibernate</h3>
+                </div>
+                
+                <!-- MySQL -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-orange-400">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">MySQL</h3>
+                </div>
+                
+                <!-- ReactJS -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-blue-300">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">ReactJS</h3>
+                </div>
+                
+                <!-- JavaScript -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-yellow-400">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">JavaScript</h3>
+                </div>
+                
+                <!-- Git -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-orange-600">
+                        <i class="fab fa-git-alt"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Git</h3>
+                </div>
+                
+                <!-- Postman -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-orange-500">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Postman</h3>
+                </div>
+                
+                <!-- REST APIs -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-purple-400">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">REST APIs</h3>
+                </div>
+                
+                <!-- Microservices -->
+                <div class="skill-card p-6 rounded-lg bg-slate-800 text-center glow-hover">
+                    <div class="skill-icon text-5xl mb-3 text-teal-400">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Microservices</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16 text-white">
+                <span class="border-b-4 border-cyan-400 pb-2">Projects</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-cyan-500/20 p-3 rounded-full mr-4">
+                            <i class="fas fa-users text-cyan-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Employee Management System</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        A comprehensive CRUD application with Hibernate ORM, optimized MySQL database, 
+                        Spring Boot backend, and responsive UI for efficient employee data management.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">Java</span>
+                        <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">Spring Boot</span>
+                        <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">Hibernate</span>
+                        <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">MySQL</span>
+                    </div>
+                    <!--<a href="#" class="text-cyan-400 hover:text-cyan-300 font-medium inline-flex items-center">
+                        View Details <i class="fas fa-arrow-right ml-2"></i>
+                    </a>-->
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card rounded-xl overflow-hidden shadow-lg p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-cyan-500/20 p-3 rounded-full mr-4">
+                            <i class="fas fa-book text-cyan-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Book Store Application</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        Full-stack CRUD application with Spring Boot REST APIs, MySQL database, 
+                        reduced latency optimizations, and intuitive frontend for book inventory management.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">Java</span>
+                        <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">Spring Boot</span>
+                        <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">REST API</span>
+                        <span class="px-3 py-1 bg-slate-800 text-cyan-300 text-xs rounded-full">React</span>
+                    </div>
+                    <!--<a href="#" class="text-cyan-400 hover:text-cyan-300 font-medium inline-flex items-center">
+                        View Details <i class="fas fa-arrow-right ml-2"></i>
+                    </a>-->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16 text-white">
+                <span class="border-b-4 border-cyan-400 pb-2">Achievements</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Achievement 1 -->
+                <div class="bg-slate-800 rounded-lg p-6 glow-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-yellow-500/20 p-3 rounded-full mr-4">
+                            <i class="fas fa-star text-yellow-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">5⭐ in Java</h3>
+                    </div>
+                    <p class="text-gray-300">
+                        Achieved 5-star rating in Java programming on HackerRank platform.
+                    </p>
+                </div>
+                
+                <!-- Achievement 2 -->
+                <div class="bg-slate-800 rounded-lg p-6 glow-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-500/20 p-3 rounded-full mr-4">
+                            <i class="fas fa-certificate text-blue-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Java Full Stack Certification</h3>
+                    </div>
+                    <p class="text-gray-300">
+                        Certified in Java Full Stack Development by Wipro Talent Next program.
+                    </p>
+                </div>
+                
+                <!-- Achievement 3 -->
+                <div class="bg-slate-800 rounded-lg p-6 glow-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-500/20 p-3 rounded-full mr-4">
+                            <i class="fas fa-trophy text-green-400 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Best Project Recognition</h3>
+                    </div>
+                    <p class="text-gray-300">
+                        Received recognition for the Employee Management System project.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coding Profiles Section -->
+    <section id="coding" class="py-20 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16 text-white">
+                <span class="border-b-4 border-cyan-400 pb-2">Coding Profiles</span>
+            </h2>
+            
+            <div class="flex flex-wrap justify-center gap-8">
+                <!-- LeetCode -->
+                <a href="https://leetcode.com/u/Dharnasi_Rajesh/" class="coding-profile flex flex-col items-center p-6 rounded-lg bg-slate-800 hover:bg-slate-700 transition-all duration-300 transform hover:scale-105 glow-hover">
+                    <div class="text-5xl mb-4 text-orange-500">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white">LeetCode</h3>
+                    <p class="text-gray-400">@rajesh_dharnasi</p>
+                </a>
+                
+                <!-- HackerRank -->
+                <a href="https://www.hackerrank.com/profile/dharnasirajesh11" class="coding-profile flex flex-col items-center p-6 rounded-lg bg-slate-800 hover:bg-slate-700 transition-all duration-300 transform hover:scale-105 glow-hover">
+                    <div class="text-5xl mb-4 text-green-500">
+                        <i class="fab fa-hackerrank"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white">HackerRank</h3>
+                    <p class="text-gray-400">@dharnasi_rajesh</p>
+                </a>
+                
+                <!-- GitHub -->
+                <a href="https://github.com/drajesh7" class="coding-profile flex flex-col items-center p-6 rounded-lg bg-slate-800 hover:bg-slate-700 transition-all duration-300 transform hover:scale-105 glow-hover">
+                    <div class="text-5xl mb-4 text-gray-300">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white">GitHub</h3>
+                    <p class="text-gray-400">@rajeshdharnasi</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="py-20 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16 text-white">
+                <span class="border-b-4 border-cyan-400 pb-2">Certifications</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Certification 1 -->
+                <div class="certification-card bg-slate-800 rounded-lg p-6 glow-hover">
+                    <div class="flex items-start">
+                        <div class="bg-blue-500/20 p-3 rounded-full mr-4">
+                            <i class="fas fa-certificate text-blue-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Java Full Stack Development</h3>
+                            <p class="text-gray-300 mb-2">Wipro Talent Next</p>
+                            <p class="text-sm text-gray-400">Issued: June 2023</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Certification 2 -->
+                <div class="certification-card bg-slate-800 rounded-lg p-6 glow-hover">
+                    <div class="flex items-start">
+                        <div class="bg-cyan-500/20 p-3 rounded-full mr-4">
+                            <i class="fas fa-certificate text-cyan-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white mb-2">Java Full Stack Training</h3>
+                            <p class="text-gray-300 mb-2">Career Bridge Institute</p>
+                            <p class="text-sm text-gray-400">Issued: March 2023</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-br from-slate-900 to-blue-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-16 text-white">
+                <span class="border-b-4 border-cyan-400 pb-2">Get In Touch</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="contact-card rounded-xl p-8">
+                    <h3 class="text-2xl font-bold mb-6 text-cyan-400">Contact Information</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-cyan-500/20 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-white">Email</h4>
+                                <a href="mailto:dharnasirajesh1811@gmail.com" class="text-gray-300 hover:text-cyan-400 transition-colors">
+                                    dharnasirajesh1811@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-cyan-500/20 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-white">Phone</h4>
+                                <a href="tel:+916303240668" class="text-gray-300 hover:text-cyan-400 transition-colors">
+                                    +91 6303240668
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-cyan-500/20 p-3 rounded-full mr-4">
+                                <i class="fab fa-linkedin-in text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-white">LinkedIn</h4>
+                                <a href="https://linkedin.com/in/rajesh-dharnasi" target="_blank" class="text-gray-300 hover:text-cyan-400 transition-colors">
+                                    linkedin.com/in/rajesh-dharnasi
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-cyan-500/20 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold text-white">Location</h4>
+                                <p class="text-gray-300">Hyderabad, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-card rounded-xl p-8">
+                    <h3 class="text-2xl font-bold mb-6 text-cyan-400">Send Me a Message</h3>
+                    
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 text-white">
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Your Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 text-white">
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 text-white">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 bg-slate-800 border border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-cyan-500 text-white"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full px-6 py-3 bg-cyan-500 hover:bg-cyan-600 text-white font-medium rounded-lg transition-all duration-300 transform hover:scale-105 glow-hover">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-gray-400">
+                        © 2025 Dharnasi Rajesh. All Rights Reserved.
+                    </p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                        <i class="fab fa-linkedin-in text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-orange-500 transition-colors">
+                        <i class="fab fa-hackerrank text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-yellow-500 transition-colors">
+                        <i class="fas fa-code text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = document.querySelectorAll('#mobile-menu a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight active navigation link on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Add glow effect to elements when they come into view
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('glow-hover');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.skill-card, .project-card, .certification-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
